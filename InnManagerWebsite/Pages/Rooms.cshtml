@@ -1,0 +1,69 @@
+﻿@page
+@model InnManagerWebsite.Pages.RoomsModel
+@{
+        ViewData["Title"] = "Rooms";
+}
+<h2 id="rooms", class="header">Rooms</h2>
+<form id="room-database" method="get">
+    <div id="search">
+        <h4>Search</h4>
+        <input type="text" name="SearchTerms" value="@Model.SearchTerms" />
+    </div>
+    <div id="filters">
+        <h4>Room Type</h4>
+            <select asp-for="roomType" name="roomType" value="@Model.roomType">
+                <option value="All">All</option>
+                <option value="Standard">Standard</option>
+                <option value="Deluxe">Deluxe</option>
+                <option value="Suite">Suite</option>
+                <option value="Executive">Executive</option>
+                <option value="Family">Family</option>
+                <option value="Accessible">Accessible</option>
+                <option value="Penthouse">Penthouse</option>
+            </select>
+         <h4>Availability</h4>
+            <select asp-for="Availability" name = "Availability" value="@Model.Availability" type="text">
+                <option value="All">All</option>
+                <option value="Available">Available</option>
+                <option value="Unavailable">Unavailable</option>
+            </select>
+        <h4>Nightly Rate</h4>
+        <div>
+            <input name="Min" type="number" min="0" max="1000" step="0.1" placeholder="min" value="@Model.Min"/>
+            <input name="Max" type="number" min="0" max="1000" step="0.1" placeholder="max" value="@Model.Max"/>
+        </div>
+    </div>
+    <input type="submit" method="get"/input>
+    <a asp-page="/Rooms">Clear Filters</a>
+</form>
+<br/><br/>
+<table border="2" cellpadding="10" style="background:aliceblue">
+    <thead>
+        <tr>
+            <th>Room Number</th>
+            <th>Room Type</th>
+            <th>Nightly Rate</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if(@Model.Rooms == null){
+        <p>No rooms matched your search</p>
+        }
+        else if(@Model.Rooms.Count() == 0){
+        <p>No rooms matched your search</p>
+        }
+        else
+        {
+           @foreach (var room in @Model.Rooms)
+                {
+                    <tr>
+                        <td>@room.RoomNumber</td>
+                        <td>@room.RoomType</td>
+                        <td>@room.Rate</td>
+                        <td>@room.Status</td>
+                    </tr>
+                }
+        }
+    </tbody>
+</table>

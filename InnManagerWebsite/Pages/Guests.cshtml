@@ -1,0 +1,27 @@
+﻿@page
+@model InnManagerWebsite.Pages.GuestsModel
+@{
+        ViewData["Title"] = "Guests";
+}
+<h2 id="guests", class="header">Guests</h2>
+<table border="2" cellpadding="10" style="background:aliceblue">
+    <thead>
+        <tr>
+            <th>Guest ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Phone Number</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var guest in Model.Guests)
+        {
+            <tr>
+                <td>@guest.GuestID</td>
+                <td>@guest.FirstName @guest.LastName</td>
+                <td>@guest.Email</td>
+                <td>@guest.PhoneNumber</td>
+            </tr>
+        }
+    </tbody>
+</table>

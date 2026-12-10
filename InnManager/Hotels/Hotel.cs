@@ -8,6 +8,7 @@ using InnManager.Rooms;
 using InnManager.Services;
 using Microsoft.VisualBasic;
 using System.Collections.ObjectModel;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace InnManager.Hotels
 {
@@ -96,6 +97,61 @@ namespace InnManager.Hotels
                 }
                 return i;
             }
+        }
+        /// <summary>
+        /// Searches and filters hotel rooms based on
+        /// the specified criteria.
+        /// </summary>
+        public IEnumerable<Room> SearchRooms(
+            string? searchTerms,
+            string? roomType,
+            string? Availability,
+            decimal? rateMin,
+            decimal? rateMax)
+        {
+            IEnumerable<Room> Results = (IEnumerable<Room>)Rooms;
+            if (searchTerms != null) {
+                Results = Results.Where(room => room.RoomNumber.Contains(searchTerms, StringComparison.OrdinalIgnoreCase) || room.RoomType.ToString().Contains(searchTerms, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+            if (roomType != "All" && roomType != null)
+            {
+                Results = Results.Where(room => room.RoomType.ToString().Contains(roomType, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+            if (Availability == "Unavailable") {
+                Results = Results.Where(room => room.Status.ToString().Contains("Available", StringComparison.OrdinalIgnoreCase) == false).ToList();
+            }
+            else if (Availability == "Available") {
+                Results = Results.Where(room => room.Status.ToString().Contains("Available", StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+            else
+            {
+            }
+            if (rateMin == null) rateMin = 0;
+            if (rateMax == null) rateMax = 10000;
+            Results = Results.Where(room => room.Rate >= rateMin && room.Rate <= rateMax);
+            return Results;
+        }
+        public IEnumerable<Reservation> SearchReservations(string? SearchTerms, string? reservationStatus, decimal? Min, decimal? Max, DateTime? DateTo, DateTime? DateFrom)
+        {
+            IEnumerable<Reservation> Results = (IEnumerable<Reservation>)Reservations;
+            if (SearchTerms != null) {
+                Results = Results.Where(res => res.ReservationID.Contains(SearchTerms, StringComparison.OrdinalIgnoreCase) || res.GuestName.Contains(SearchTerms, StringComparison.OrdinalIgnoreCase) || res.RoomNumber.Contains(SearchTerms, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+            if (reservationStatus != null && reservationStatus != "All") {
+                Results = Results.Where(res => res.Status.Contains(reservationStatus, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+            if (Min == null) Min = 0;
+            if (Max == null) Max = 100000;
+            Results = Results.Where(res => res.TotalAmount >= Min && res.TotalAmount <= Max).ToList();
+            
+            if (DateTo != null) {
+                Results = Results.Where(res => res.CheckInDate <= DateTo).ToList();
+            }
+            if (DateFrom != null)
+            {
+                Results = Results.Where(res => res.CheckInDate >= DateFrom).ToList();
+            }
+            return Results;
         }
     }
 }

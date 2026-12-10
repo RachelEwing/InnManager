@@ -32,12 +32,12 @@ namespace InnManager.Hotels
             hotel.TaxRate = 6.5;
             hotel.Name = "Imaginary Resort";
 
-            Room room1 = new Room() { RoomNumber = "101", RoomType = Enums.RoomType.Standard, Rate = 185, Status = Enums.RoomStatus.Available, Floor = 1, Capacity = 3, IsClean = true, HasBalcony = false };
-            Room room2 = new Room() { RoomNumber = "102", RoomType = Enums.RoomType.Accessible, Rate = 235, Status = Enums.RoomStatus.Occupied, Floor = 1, Capacity = 2, IsClean = true, HasBalcony = false };
-            Room room3 = new Room() { RoomNumber = "103", RoomType = Enums.RoomType.Family, Rate = 285, Status = Enums.RoomStatus.Available, Floor = 1, Capacity = 4, IsClean = true, HasBalcony = true };
-            Room room4 = new Room() { RoomNumber = "104", RoomType = Enums.RoomType.Standard, Rate = 185, Status = Enums.RoomStatus.Reserved, Floor = 1, Capacity = 3, IsClean = true, HasBalcony = false };
-            Room room5 = new Room() { RoomNumber = "105", RoomType = Enums.RoomType.Standard, Rate = 185, Status = Enums.RoomStatus.Available, Floor = 1, Capacity = 3, IsClean = false, HasBalcony = false };
-            Room room6 = new Room() { RoomNumber = "106", RoomType = Enums.RoomType.Standard, Rate = 185, Status = Enums.RoomStatus.Maintenance, Floor = 1, Capacity = 3, IsClean = true, HasBalcony = false };
+            Room room1 = new Room() { RoomNumber = "101", RoomType = Enums.RoomType.Standard, Rate = 185, Status = Enums.RoomStatus.Available, Floor = 1, Capacity = 3, IsClean = true, HasBalcony = false, IsAvailable = true };
+            Room room2 = new Room() { RoomNumber = "102", RoomType = Enums.RoomType.Accessible, Rate = 235, Status = Enums.RoomStatus.Occupied, Floor = 1, Capacity = 2, IsClean = true, HasBalcony = false, IsAvailable = false};
+            Room room3 = new Room() { RoomNumber = "103", RoomType = Enums.RoomType.Family, Rate = 285, Status = Enums.RoomStatus.Available, Floor = 1, Capacity = 4, IsClean = true, HasBalcony = true, IsAvailable=true };
+            Room room4 = new Room() { RoomNumber = "104", RoomType = Enums.RoomType.Standard, Rate = 185, Status = Enums.RoomStatus.Reserved, Floor = 1, Capacity = 3, IsClean = true, HasBalcony = false, IsAvailable =false };
+            Room room5 = new Room() { RoomNumber = "105", RoomType = Enums.RoomType.Standard, Rate = 185, Status = Enums.RoomStatus.Available, Floor = 1, Capacity = 3, IsClean = false, HasBalcony = false, IsAvailable=true};
+            Room room6 = new Room() { RoomNumber = "106", RoomType = Enums.RoomType.Standard, Rate = 185, Status = Enums.RoomStatus.Maintenance, Floor = 1, Capacity = 3, IsClean = true, HasBalcony = false, IsAvailable =false};
             hotel.Rooms.Add(room1);
             hotel.Rooms.Add(room2);
             hotel.Rooms.Add(room3);

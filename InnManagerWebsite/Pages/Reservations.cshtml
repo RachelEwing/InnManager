@@ -1,0 +1,73 @@
+﻿@page
+@model InnManagerWebsite.Pages.ReservationsModel
+@{
+        ViewData["Title"] = "Reservations";
+}
+<h2 id="reservations", class="header">Reservations</h2>
+<form id="reservation-database" method="get">
+    <div id="search">
+        <h4>Search</h4>
+        <input type="text" name="SearchTerms" value="@Model.SearchTerms" />
+    </div>
+    <div id="filters">
+        <h4>Reservation Status</h4>
+            <select asp-for="reservationStatus" name="reservationStatus" value="@Model.reservationStatus">
+                <option value="All">All</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Pending">Pending</option>
+                <option value="Cancelled">Cancelled</option>
+                <option value="Checked Out">Checked Out</option>
+                <option value="Overdue">Overdue</option>
+            </select>
+        <h4>Total Amount</h4>
+        <div>
+            <input name="Min" type="number" min="0" max="100000" step="10" placeholder="min" value="@Model.Min"/>
+            <input name="Max" type="number" min="0" max="100000" step="10" placeholder="max" value="@Model.Max"/>
+        </div>
+        <h4>Check In Date From</h4>
+        <input type="date" id="dateFrom" name="dateFrom" value="@Model.dateFrom?.ToString("yyyy-MM-dd")"/>
+        <h4>Check In Date To</h4>
+        <input type="date" id="dateTo" name="dateTo" value="@Model.dateTo?.ToString("yyyy-MM-dd")"/>
+    </div>
+    <input type="submit" method="get"/input>
+    <a asp-page="/Reservations">Clear Filters</a>
+</form>
+<table border="2" cellpadding="10" style="background:aliceblue">
+    <thead>
+        <tr>
+            <th>Reservation ID</th>
+            <th>Guest</th>
+            <th>Room</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (@Model.Reservations == null)
+        {
+            <p>No reservations matched your search</p>
+        }
+        else if (@Model.Reservations.Count() == 0)
+        {
+            <p>No reservations matched your search</p>
+        }
+        else
+        {
+            @foreach (var res in Model.Reservations)
+            {
+                <tr>
+                    <td>@res.ReservationID</td>
+                    <td>@res.GuestName</td>
+                    <td>@res.RoomNumber</td>
+                    <td>@res.CheckInDate</td>
+                    <td>@res.CheckOutDate</td>
+                    <td>@res.TotalAmount</td>
+                    <td>@res.Status</td>
+                </tr>
+            }
+
+        }
+    </tbody>
+</table>
